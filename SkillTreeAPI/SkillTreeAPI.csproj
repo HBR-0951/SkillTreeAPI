@@ -17,4 +17,8 @@
       </Content>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\SkillTreeAPI.Core\SkillTreeAPI.Core.csproj" />
+    </ItemGroup>
+
 </Project>
