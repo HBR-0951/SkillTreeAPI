@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Serilog;
 using SkillTreeAPI.Core.Repositories;
 using SkillTreeAPI.Core.Repositories.DbContexts;
+using SkillTreeAPI.Core.Services;
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
@@ -27,6 +28,7 @@ try
     builder.Services.AddDbContext<SkillTreeDbContext>(options =>
         options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
     builder.Services.AddScoped<ISkillTreeRepo, SkillTreeRepo>();
+    builder.Services.AddSingleton<IMarkdownService, MarkdownService>();
 
     var app = builder.Build();
 
@@ -43,7 +45,12 @@ try
         var db = scope.ServiceProvider.GetRequiredService<SkillTreeDbContext>();
         if (!await db.Skills.AnyAsync())
         {
-            app.Logger.LogWarning("Skills table is empty. Call POST /api/skills/mockData to insert mock data.");
+            app.Logger.LogWarning("Skills table is empty. Call POST /api/skills/mgmt/mockData to insert mock data.");
+        }
+
+        if (!await db.Notes.AnyAsync())
+        {
+            app.Logger.LogWarning("Notes table is empty. Call POST /api/notes/mgmt/mockData to insert mock data.");
         }
     }
 
@@ -53,8 +60,10 @@ try
 
     app.Run();
 }
-catch (Exception ex)
+catch (Exception ex) when (ex is not Microsoft.Extensions.Hosting.HostAbortedException)
 {
+    // HostAbortedException is how `dotnet ef` design-time tooling deliberately stops the host
+    // after inspecting DbContext config — not a real crash, so it's excluded here.
     Log.Fatal(ex, "Application terminated unexpectedly");
 }
 finally

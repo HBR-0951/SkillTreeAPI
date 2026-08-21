@@ -6,9 +6,24 @@ namespace SkillTreeAPI.Core.Repositories.DbContexts;
 public class SkillTreeDbContext(DbContextOptions<SkillTreeDbContext> options) : DbContext(options)
 {
     public DbSet<Skill> Skills => Set<Skill>();
+    public DbSet<Note> Notes => Set<Note>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Note>(entity =>
+        {
+            entity.HasKey(n => n.Id);
+            entity.HasIndex(n => n.Slug).IsUnique();
+            entity.Property(n => n.Slug);
+            entity.Property(n => n.SkillSlug);
+            entity.Property(n => n.Title);
+            entity.Property(n => n.Summary);
+            entity.Property(n => n.Date);
+            entity.Property(n => n.Updated);
+            entity.Property(n => n.ContentMarkdown);
+            entity.PrimitiveCollection(n => n.Tags);
+        });
+
         modelBuilder.Entity<Skill>(entity =>
         {
             entity.HasKey(s => s.Id);

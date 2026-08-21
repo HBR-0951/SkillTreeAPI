@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using SkillTreeAPI.Core.Models;
 using SkillTreeAPI.Core.Repositories;
+using SkillTreeAPI.Models.Responses;
 
 namespace SkillTreeAPI.Controllers;
 
@@ -22,8 +23,21 @@ public class SkillsController : ControllerBase
     {
         return await _repo.GetSkillsAsync();
     }
-    
-    [HttpPost("mockData")]
+
+    [HttpGet("{slug}/notes")]
+    public async Task<ActionResult<IEnumerable<NoteSummaryResponse>>> GetSkillNotes(string slug)
+    {
+        var skill = await _repo.GetSkillBySlugAsync(slug);
+        if (skill is null)
+        {
+            return NotFound();
+        }
+
+        var notes = await _repo.GetNotesBySkillAsync(slug);
+        return Ok(notes.Select(NoteSummaryResponse.FromNote));
+    }
+
+    [HttpPost("mgmt/mockData")]
     public async Task<IActionResult> SkillsMockData()
     {
         if (!_env.IsDevelopment())
