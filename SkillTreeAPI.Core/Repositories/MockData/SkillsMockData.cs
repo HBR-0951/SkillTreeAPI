@@ -1,14 +1,13 @@
 using SkillTreeAPI.Core.Enums;
 using SkillTreeAPI.Core.Models;
 
-namespace SkillTreeAPI.Data;
+namespace SkillTreeAPI.Core.Repositories.MockData;
 
-public static class SkillSeedData
+public static class SkillsMockData
 {
     public static List<Skill> All { get; } = new()
     {
         new Skill(
-            id: "1",
             slug: "linux",
             name: "Linux / Shell",
             tier: Tier.Foundation,
@@ -32,7 +31,6 @@ public static class SkillSeedData
             pending: null),
 
         new Skill(
-            id: "2",
             slug: "git",
             name: "Git & 版本控制",
             tier: Tier.Foundation,
@@ -48,7 +46,6 @@ public static class SkillSeedData
             pending: null),
 
         new Skill(
-            id: "3",
             slug: "network",
             name: "Networking",
             tier: Tier.Foundation,
@@ -64,7 +61,6 @@ public static class SkillSeedData
             pending: null),
 
         new Skill(
-            id: "4",
             slug: "docker",
             name: "Docker / 容器",
             tier: Tier.Build,
@@ -88,7 +84,6 @@ public static class SkillSeedData
             pending: null),
 
         new Skill(
-            id: "5",
             slug: "db",
             name: "資料庫",
             tier: Tier.Build,
@@ -104,7 +99,6 @@ public static class SkillSeedData
             pending: null),
 
         new Skill(
-            id: "6",
             slug: "cicd",
             name: "CI / CD",
             tier: Tier.Build,
@@ -128,7 +122,6 @@ public static class SkillSeedData
             pending: null),
 
         new Skill(
-            id: "7",
             slug: "k8s",
             name: "Kubernetes",
             tier: Tier.Orchestrate,
@@ -152,7 +145,6 @@ public static class SkillSeedData
             pending: null),
 
         new Skill(
-            id: "8",
             slug: "iac",
             name: "Terraform / Ansible",
             tier: Tier.Orchestrate,
@@ -168,7 +160,6 @@ public static class SkillSeedData
             pending: null),
 
         new Skill(
-            id: "9",
             slug: "cloud",
             name: "AWS / 雲端",
             tier: Tier.Orchestrate,
@@ -184,7 +175,6 @@ public static class SkillSeedData
             pending: null),
 
         new Skill(
-            id: "10",
             slug: "observ",
             name: "監控 & 可觀測性",
             tier: Tier.Operate,
@@ -208,7 +198,6 @@ public static class SkillSeedData
             pending: null),
 
         new Skill(
-            id: "11",
             slug: "sec",
             name: "DevSecOps",
             tier: Tier.Operate,

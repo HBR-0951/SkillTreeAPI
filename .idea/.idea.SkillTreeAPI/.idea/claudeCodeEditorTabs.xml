@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ClaudeCodeEditorTabs">
+    <option name="activeSessionId" value="a6ec10fe-239a-47ad-8ee1-6d4564bee8d7" />
+    <option name="openSessionIds">
+      <list>
+        <option value="a6ec10fe-239a-47ad-8ee1-6d4564bee8d7" />
+      </list>
+    </option>
+    <option name="sessionPaths">
+      <map>
+        <entry key="a6ec10fe-239a-47ad-8ee1-6d4564bee8d7" value="/sessions/72d7d23d-832e-4614-a379-d8ad96d2b23e" />
+      </map>
+    </option>
+    <option name="sessionTitles">
+      <map>
+        <entry key="a6ec10fe-239a-47ad-8ee1-6d4564bee8d7" value="幫我確認一下現在這個專案有沒有把EF model 連線上了，另外我想把我的sql 連線資訊可以存在a" />
+      </map>
+    </option>
+  </component>
+</project>

@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using SkillTreeAPI.Core.Models;
-using SkillTreeAPI.Data;
+using SkillTreeAPI.Core.Repositories;
 
 namespace SkillTreeAPI.Controllers;
 
@@ -8,9 +8,32 @@ namespace SkillTreeAPI.Controllers;
 [Route("api/[controller]")]
 public class SkillsController : ControllerBase
 {
-    [HttpGet]
-    public IEnumerable<Skill> GetSkills()
+    private readonly ISkillTreeRepo _repo;
+    private readonly IHostEnvironment _env;
+
+    public SkillsController(ISkillTreeRepo repo, IHostEnvironment env)
     {
-        return SkillSeedData.All;
+        _repo = repo;
+        _env = env;
+    }
+
+    [HttpGet]
+    public async Task<IEnumerable<Skill>> GetSkills()
+    {
+        return await _repo.GetSkillsAsync();
+    }
+    
+    [HttpPost("mockData")]
+    public async Task<IActionResult> SkillsMockData()
+    {
+        if (!_env.IsDevelopment())
+        {
+            return NotFound();
+        }
+
+        var seeded = await _repo.SkillsIfEmptyAsync(Core.Repositories.MockData.SkillsMockData.All);
+        return Ok(seeded
+            ? $"Seeded {Core.Repositories.MockData.SkillsMockData.All.Count} skills."
+            : "Skills table already has data, skipped.");
     }
 }
